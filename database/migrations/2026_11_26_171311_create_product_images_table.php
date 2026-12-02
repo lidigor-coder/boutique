@@ -13,9 +13,14 @@ return new class extends Migration
     {
         Schema::create('product_images', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->string('path');
+            $table->boolean('is_main')->default(false);
+            $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });
     }
+
 
     /**
      * Reverse the migrations.

@@ -15,13 +15,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Создаем тестового пользователя
+        // 1. Тестовый пользователь
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
 
-        // 2. Создаем категории из макета
+        // 2. Категории из макета
         $categories = ['Top', 'Bottom', 'Dress', 'Set', 'Knit', 'Outer'];
         foreach ($categories as $cat) {
             Category::create([
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 3. Создаем сезоны из макета
+        // 3. Сезоны из макета
         $seasons = ['Spring', 'Summer', 'Winter'];
         foreach ($seasons as $season) {
             Season::create([
@@ -39,17 +39,34 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 4. Создаем подборки (Collections)
+        // 4. Подборки (Collections)
         $collections = Collection::factory(4)->create();
 
-        // 5. Создаем 30 товаров и для каждого генерируем размеры
-        Product::factory(30)->create()->each(function (Product $product) use ($collections) {
-            // Привязываем товар к 1-2 случайным подборкам
+        // Подборка минималистичных фото одежды для витрины
+        $sampleImages = [
+            '/images/look-1.jpg',
+            '/images/look-2.jpg',
+            '/images/look-3.jpg',
+            '/images/look-4.jpg',
+            '/images/look-5.jpg',
+            '/images/look-6.jpg',            
+        ];
+
+        // 5. Создаем 30 товаров с фото и размерами
+        Product::factory(30)->create()->each(function (Product $product) use ($collections, $sampleImages) {
+            // Привязываем к 1-2 подборкам
             $product->collections()->attach(
                 $collections->random(rand(1, 2))->pluck('id')->toArray()
             );
 
-            // Генерируем вариации без дублей по размеру и цвету
+            // Добавляем главное фото товара
+            $product->images()->create([
+                'path' => fake()->randomElement($sampleImages),
+                'is_main' => true,
+                'sort_order' => 0,
+            ]);
+
+            // Генерируем вариации размеров
             $color = fake()->safeColorName();
             foreach (['S', 'M', 'L'] as $size) {
                 ProductVariant::factory()->create([

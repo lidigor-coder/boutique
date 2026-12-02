@@ -1,59 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MEJIWOO — Интернет-магазин женской одежды (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Учебный пет-проект №3, сфокусированный на проектировании реляционной базы данных для e-commerce, работе с вариативными товарами (SKU), транзакционном оформлении заказов и фоновых очередях.
 
-## About Laravel
+## Ключевые архитектурные решения и функционал
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+* **Вариативность товаров (SKU):** Разделение базовой карточки товара (`products`) и конкретных торговых предложений (`product_variants` с учетом размера, цвета и остатка на складе), составные уникальные индексы.
+* **Защита исторических данных:** Фиксация названия и цены товара на момент оформления заказа (`price_at_purchase` в `order_items`), защита от каскадного удаления при удалении товара из каталога.
+* **Умная фильтрация каталога:** Паттерн `Query Filter` (`app/Filters/ProductFilter.php`) для фильтрации по категориям, сезонам, наличию конкретного размера, цене и поиску без дублирования условий в контроллере.
+* **Сервисный слой корзины:** Инкапсуляция логики сессионной корзины в `CartService` с валидацией доступных остатков на складе.
+* **Безопасный Checkout (Транзакции):** Использование `DB::transaction()` и пессимистичной блокировки строк (`lockForUpdate()`) при списании остатков для защиты от состояния гонки (race condition).
+* **События и фоновые очереди:** Асинхронная отправка email-уведомлений о заказе через `Events` и `ShouldQueue` Listeners.
+* **Автоматизированное тестирование:** Feature-тесты на проверку фильтрации, контроля остатков в корзине и полного цикла оформления заказа.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Стек технологий
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* PHP 8.2+ / Laravel 11+
+* MySQL / SQLite (для тестов)
+* Blade + Tailwind CSS
+* PHPUnit (Feature Tests)
 
-## Learning Laravel
+## Локальный запуск
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Клонируйте репозиторий и установите зависимости:
+   ```bash
+   git clone https://github.com
+   cd mejiwoo-shop
+   composer install
+   ```
+2. Настройте окружение:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+3. Укажите параметры подключения к БД в `.env` и запустите миграции с тестовыми данными:
+   ```bash
+   php artisan migrate --seed
+   ```
+4. Запустите сервер и обработчик очередей:
+   ```bash
+   php artisan serve
+   php artisan queue:work
+   ```
+5. Запуск тестов:
+   ```bash
+   php artisan test
+   ```

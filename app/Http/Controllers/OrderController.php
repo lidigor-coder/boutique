@@ -66,6 +66,8 @@ class OrderController extends Controller
             });
 
             $this->cart->clear();
+            \App\Events\OrderCreated::dispatch($order);
+
 
             return redirect()->route('home')->with('success', "Заказ №{$order->id} успешно оформлен!");
 

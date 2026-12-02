@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
-
+            $table->string('status')->default('pending')->index();
+            $table->decimal('total_price', 10, 2);
+            $table->string('customer_name');
+            $table->string('customer_phone');
+            $table->text('shipping_address');
             $table->timestamps();
         });
     }

@@ -13,9 +13,16 @@ return new class extends Migration
     {
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->unsignedTinyInteger('rating')->default(5);
+            $table->text('comment');
+            $table->string('photo_path')->nullable();
+            $table->boolean('is_approved')->default(false)->index();
             $table->timestamps();
         });
     }
+
 
     /**
      * Reverse the migrations.
