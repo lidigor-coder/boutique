@@ -45,3 +45,5 @@
    ```bash
    php artisan test
    ```
+6. наличие версионированного REST API /api/v1/products
+   ```
