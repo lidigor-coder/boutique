@@ -37,6 +37,13 @@
                     class="hover:text-stone-950 transition">Весна</a>
                 <a href="{{ route('catalog.index', ['season' => 'summer']) }}"
                     class="hover:text-stone-950 transition">Лето</a>
+                @if (auth()->user()?->is_admin)
+                    <a href="{{ route('admin.orders.index') }}"
+                        class="text-amber-700 font-medium hover:text-amber-900 transition">
+                        Админка
+                    </a>
+                @endif
+
             </nav>
 
             <a href="{{ route('cart.index') }}"

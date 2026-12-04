@@ -17,9 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Тестовый пользователь
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+            'is_admin' => true,
         ]);
+
 
         // 2. Категории из макета
         $categories = ['Top', 'Bottom', 'Dress', 'Set', 'Knit', 'Outer'];
@@ -49,7 +51,7 @@ class DatabaseSeeder extends Seeder
             '/images/look-3.jpg',
             '/images/look-4.jpg',
             '/images/look-5.jpg',
-            '/images/look-6.jpg',            
+            '/images/look-6.jpg',
         ];
 
         // 5. Создаем 30 товаров с фото и размерами
